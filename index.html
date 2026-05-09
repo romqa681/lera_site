@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Лерочка Джан ❤️ Ты лучшая</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 35%, #f5a9b8 100%);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            padding: 20px 16px 60px;
+            color: #2d1b1b;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 20px 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255,255,240,0.5);
+            transition: transform 0.2s ease;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            text-align: center;
+            color: white;
+            text-shadow: 0 2px 10px #c43a5b;
+            margin-bottom: 8px;
+        }
+
+        .sub {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #fff5e6;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            color: #fff0e0;
+            text-align: center;
+            margin-bottom: 16px;
+            border-left: 5px solid #ffb347;
+            padding-left: 12px;
+            display: inline-block;
+            width: auto;
+        }
+
+        .timer-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0 5px;
+        }
+
+        .timer-box {
+            background: rgba(0,0,0,0.2);
+            border-radius: 60px;
+            padding: 12px 18px;
+            text-align: center;
+            min-width: 130px;
+        }
+
+        .timer-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffecb3;
+            text-shadow: 0 0 5px #ff6f61;
+        }
+
+        .timer-label {
+            font-size: 0.8rem;
+            color: #fff0d4;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .photo-card {
+            background: rgba(255,245,235,0.6);
+            border-radius: 32px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .photo-card img {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 24px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+            background: #ffe0cc;
+        }
+
+        .game-input {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .game-input input {
+            flex: 2;
+            padding: 12px 16px;
+            border-radius: 50px;
+            border: none;
+            background: #fffaf0;
+            font-size: 1rem;
+            outline: none;
+        }
+        .game-input button {
+            background: #ff6b6b;
+            border: none;
+            padding: 0 20px;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .game-feedback {
+            background: #ffefdb;
+            border-radius: 30px;
+            padding: 12px;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 1.5rem;
+            animation: explode 1s ease-out forwards;
+        }
+        @keyframes explode {
+            0% { opacity: 1; transform: scale(0.5); }
+            100% { opacity: 0; transform: scale(1.5); }
+        }
+
+        .secret-heart {
+            background: #ffb347;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 2rem;
+            cursor: pointer;
+            margin: 10px auto;
+            display: block;
+            transition: 0.2s;
+        }
+        .secret-heart:active {
+            transform: scale(0.95);
+        }
+        .hidden-message {
+            background: #ffe2c6;
+            border-radius: 28px;
+            padding: 12px;
+            margin-top: 12px;
+            display: none;
+        }
+
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .quality {
+            background: rgba(255,240,210,0.8);
+            padding: 8px 15px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        /* НАСТОЯЩИЙ ПЛЕЕР */
+        .music-player {
+            background: rgba(0,0,0,0.15);
+            border-radius: 56px;
+            padding: 16px;
+            margin-top: 10px;
+        }
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 12px;
+        }
+        .player-controls button {
+            background: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ff6b6b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            transition: 0.1s;
+        }
+        .player-controls button:active {
+            transform: scale(0.94);
+        }
+        .progress-bar {
+            width: 100%;
+            height: 5px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            margin: 10px 0;
+        }
+        .progress-filled {
+            width: 0%;
+            height: 100%;
+            background: #ff4757;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+        .time-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #2d1b1b;
+            font-weight: 500;
+        }
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            justify-content: center;
+        }
+        .volume-control input {
+            width: 100px;
+            cursor: pointer;
+        }
+
+        /* КАРТА SVG (ОЧЕНЬ КРАСИВАЯ) */
+        .map-svg {
+            background: linear-gradient(145deg, #bfdfec, #d9eefa);
+            border-radius: 40px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05), 0 8px 20px rgba(0,0,0,0.1);
+        }
+        svg {
+            max-width: 100%;
+            border-radius: 28px;
+            background: #eef7ff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .distance-info {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #a52a2a;
+            margin: 12px 0 5px;
+            text-shadow: 0 1px 2px rgba(255,255,200,0.5);
+        }
+
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 35%, #f5a9b8 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            text-align: center;
+        }
+        .splash-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .splash-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+        .enter-btn {
+            background: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .enter-btn:active {
+            transform: scale(0.96);
+        }
+        .main-content {
+            display: none;
+        }
+        .main-content.visible {
+            display: block;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: white;
+            font-size: 0.8rem;
+        }
+        video {
+            width: 100%;
+            border-radius: 28px;
+            margin-top: 5px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+        }
+        .weather-card {
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ЗАСТАВКА -->
+<div id="splash" class="splash-screen">
+    <div class="splash-content">
+        <h1>✨ Лерочка Джан ✨</h1>
+        <p>Этот сайт создан специально для тебя</p>
+        <button class="enter-btn" id="enterBtn">✨ Нажми, чтобы войти ✨</button>
+    </div>
+</div>
+
+<!-- ОСНОВНОЙ КОНТЕНТ -->
+<div id="mainContent" class="main-content">
+    <div class="container">
+        <h1>✨ Лерочка Джан ✨</h1>
+        <div class="sub">💖 Ты — моя вселенная 💖</div>
+
+        <!-- Счетчики -->
+        <div class="card">
+            <h2 style="display: block; text-align: center;">❤️ Наши дни ❤️</h2>
+            <div class="timer-flex">
+                <div class="timer-box">
+                    <div class="timer-number" id="togetherDays">0</div>
+                    <div class="timer-label">дней вместе</div>
+                    <div style="font-size: 0.7rem;">с 11.03.2025</div>
+                </div>
+                <div class="timer-box">
+                    <div class="timer-number" id="armyDaysLeft">0</div>
+                    <div class="timer-label">осталось до дембеля</div>
+                    <div style="font-size: 0.7rem;">9 июня 2026</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- КРАСИВАЯ КАРТА (SVG) -->
+        <div class="card">
+            <h2 style="display: block; text-align: center;">🗺️ Тамбов ❤️ Масис 🗺️</h2>
+            <div class="map-svg">
+                <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="sea" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#cfe7fa"/>
+                            <stop offset="100%" stop-color="#e0f0ff"/>
+                        </linearGradient>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+                            <feMerge>
+                                <feMergeNode in="offsetblur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <rect width="500" height="300" fill="url(#sea)" rx="20"/>
+                    <!-- Контуры стран: Россия (большая), Армения (маленькая) -->
+                    <path d="M40,80 L180,30 L300,50 L340,90 L310,140 L220,170 L140,160 L70,140 Z" fill="#c3dcb3" stroke="#5a7a3a" stroke-width="1.5" opacity="0.7"/>
+                    <path d="M300,170 L380,160 L430,200 L410,250 L340,260 L290,220 Z" fill="#e7cba5" stroke="#b67b3a" stroke-width="1.5" opacity="0.8"/>
+                    <text x="100" y="100" font-size="12" fill="#2d4a1e" font-weight="bold">Россия</text>
+                    <text x="350" y="210" font-size="11" fill="#8b5a2b" font-weight="bold">Армения</text>
+                    <!-- Город Тамбов -->
+                    <circle cx="160" cy="115" r="12" fill="#ff4757" stroke="white" stroke-width="2.5" filter="url(#glow)"/>
+                    <text x="130" y="100" font-size="13" fill="#2c3e50" font-weight="bold">Тамбов</text>
+                    <!-- Город Масис -->
+                    <circle cx="360" cy="220" r="12" fill="#ff4757" stroke="white" stroke-width="2.5" filter="url(#glow)"/>
+                    <text x="330" y="252" font-size="13" fill="#2c3e50" font-weight="bold">Масис</text>
+                    <!-- Линия маршрута с сердечками -->
+                    <path d="M165,115 Q220,180 280,180 Q330,190 358,218" stroke="#ff6b81" stroke-width="4" stroke-dasharray="8 6" fill="none" stroke-linecap="round"/>
+                    <!-- Летающие сердечки -->
+                    <text x="210" y="150" font-size="24" fill="#e84393" opacity="0.9">❤️</text>
+                    <text x="270" y="170" font-size="20" fill="#fd79a8" opacity="0.8">💖</text>
+                    <text x="310" y="190" font-size="22" fill="#e84393" opacity="0.9">💗</text>
+                    <!-- Облачко расстояния -->
+                    <rect x="180" y="230" width="140" height="30" rx="15" fill="white" fill-opacity="0.7" stroke="#ffb347" stroke-width="1.5"/>
+                    <text x="250" y="250" font-size="12" fill="#c44545" text-anchor="middle" font-weight="bold">785 км любви</text>
+                </svg>
+                <div class="distance-info">❤️ Расстояние между нами: 785 км ❤️</div>
+                <p>💫 Километры не важны, когда мы в сердце друг у друга 💫</p>
+            </div>
+        </div>
+
+        <!-- Галерея с фото (твои 3 фото) -->
+        <div class="card">
+            <h2 style="display: block; text-align: center;">📸 Твои фото, любовь моя 📸</h2>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+
+        <!-- Видео-кружок (video.mp4) -->
+        <div class="card">
+            <h2 style="display: block; text-align: center;">💌 Бесценный подарок 💌</h2>
+            <video id="loraVideo" width="100%" controls playsinline>
+                <source src="video.mp4" type="video/mp4">
+            </video>
+            <p style="margin-top: 12px;">Этот кружок я пересматриваю каждый день, он для меня самый ценный. Я люблю тебя, Лерочка! 💋💖</p>
+        </div>
+
+        <!-- Игра: расшифровка Ш.С.В.Д -->
+        <div class="card">
+            <h2 style="display: block; text-align: center;">🎮 Расшифруй послание 🎮</h2>
+            <p style="text-align: center;">Ш.С.В.Д — это признание в любви. Что это значит?</p>
+            <div class="game-input">
+                <input type="text" id="answerInput" placeholder="Напиши ответ...">
+                <button id="checkAnswer">Проверить</button>
+            </div>
+            <div class="game-feedback" id="gameFeedback">💭 Напиши ответ и нажми "Проверить"</div>
+        </div>
+
+        <!-- Список "За что я люблю Лерочку" + секретное сердечко -->
+        <div class="card">
+            <h2 style="display: block; text-align: center;">🌟 За что я люблю Лерочку 🌟</h2>
+            <div class="qualities">
+                <span class="quality">💎 Твоя доброта</span>
+                <span class="quality">🔥 Твой смех</span>
+                <span class="quality">🌺 Твои глаза</span>
+                <span class="quality">🤗 Ты всегда веришь в меня</span>
+                <span class="quality">💫 Твоя нежность</span>
+            </div>
+            <button class="secret-heart" id="secretHeartBtn">❤️</button>
+            <div id="secretMessageBox" class="hidden-message">
+                🌹 Лерочка, ты — мой свет даже на расстоянии. Каждый день думаю о тебе. Спасибо, что ждешь. Я люблю тебя больше жизни! Твоя улыбка — мой дембель. ❤️
+            </div>
+        </div>
+
+        <!-- Полноценный плеер музыки (mySong.mp3) -->
+        <div class="card">
+            <h2 style="display: block; text-align: center;">🎵 Наша песня 🎵</h2>
+            <div class="music-player">
+                <div class="player-controls">
+                    <button id="playPauseBtn">▶️</button>
+                </div>
+                <div class="progress-bar" id="progressBar">
+                    <div class="progress-filled" id="progressFilled"></div>
+                </div>
+                <div class="time-info">
+                    <span id="currentTime">0:00</span>
+                    <span id="durationTime">0:00</span>
+                </div>
+                <div class="volume-control">
+                    <span>🔊</span>
+                    <input type="range" id="volumeSlider" min="0" max="1" step="0.01" value="0.7">
+                </div>
+            </div>
+            <audio id="bgAudio" loop preload="auto">
+                <source src="mySong.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+
+        <!-- Погода (без API, просто текст) -->
+        <div class="card">
+            <h2 style="display: block; text-align: center;">🌤️ Погода в Ереване для Лерочки 🌤️</h2>
+            <div class="weather-card">
+                🌞 Солнечно и тепло, как твоя улыбка 🌞<br>
+                💨 Лёгкий ветерок нежности 💨<br>
+                ❤️ Температура любви: +∞ ❤️
+            </div>
+        </div>
+
+        <footer>
+            💌 Сделано специально для Лерочки Джан. Жди меня, родная. 💌
+        </footer>
+    </div>
+</div>
+
+<script>
+    // ========== ЗАСТАВКА ==========
+    const splash = document.getElementById('splash');
+    const mainContent = document.getElementById('mainContent');
+    const enterBtn = document.getElementById('enterBtn');
+    enterBtn.addEventListener('click', () => {
+        splash.style.display = 'none';
+        mainContent.classList.add('visible');
+    });
+
+    // ========== СЧЕТЧИКИ ==========
+    function updateCounters() {
+        const start = new Date(2025, 2, 11);
+        const today = new Date();
+        const diffDays = Math.floor((today - start) / (1000*60*60*24));
+        document.getElementById('togetherDays').innerText = diffDays >= 0 ? diffDays : 0;
+
+        const dembel = new Date(2026, 5, 9);
+        const now = new Date();
+        const msLeft = dembel - now;
+        let daysLeft = Math.ceil(msLeft / (1000*60*60*24));
+        daysLeft = daysLeft > 0 ? daysLeft : 0;
+        document.getElementById('armyDaysLeft').innerText = daysLeft;
+    }
+    updateCounters();
+    setInterval(updateCounters, 86400000);
+
+    // ========== ГАЛЕРЕЯ (твои фото) ==========
+    const defaultPhotos = [
+        "https://i.imgur.com/o5EY5AX.jpeg",
+        "https://i.imgur.com/l5rHMlz.jpeg",
+        "https://i.imgur.com/AQKlSIj.jpeg"
+    ];
+    const photoSlots = [
+        { caption: 'Моя радость' },
+        { caption: 'Самая красивая' },
+        { caption: 'Люблю тебя' }
+    ];
+    function buildGallery() {
+        const galleryDiv = document.getElementById('galleryGrid');
+        galleryDiv.innerHTML = '';
+        defaultPhotos.forEach((src, idx) => {
+            const card = document.createElement('div');
+            card.className = 'photo-card';
+            card.innerHTML = `
+                <img src="${src}" alt="фото Леры" loading="lazy">
+                <div style="margin-top: 6px; font-weight: bold;">${photoSlots[idx].caption}</div>
+            `;
+            galleryDiv.appendChild(card);
+        });
+    }
+    buildGallery();
+
+    // ========== ИГРА ==========
+    const correctAnswer = "шат сирумем валерию джан";
+    function normalize(str) {
+        return str.toLowerCase().replace(/[^\p{L}\s]/gu, '').replace(/\s+/g, ' ').trim();
+    }
+    function createFirework(x, y) {
+        const firework = document.createElement('div');
+        firework.classList.add('firework');
+        firework.innerHTML = ['✨','❤️','💖','💗','❤️‍🔥','💘'][Math.floor(Math.random()*6)];
+        firework.style.left = x + 'px';
+        firework.style.top = y + 'px';
+        document.body.appendChild(firework);
+        setTimeout(() => firework.remove(), 1000);
+    }
+    function createRandomFireworks() {
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                createFirework(x, y);
+            }, i * 70);
+        }
+    }
+    document.getElementById('checkAnswer').addEventListener('click', () => {
+        const userAnswer = document.getElementById('answerInput').value;
+        const normalizedUser = normalize(userAnswer);
+        const normalizedCorrect = normalize(correctAnswer);
+        const feedbackDiv = document.getElementById('gameFeedback');
+        if (normalizedUser === normalizedCorrect) {
+            feedbackDiv.innerHTML = '✅ ВЕРНО! ✅<br>🌹 "Шат сирумем Валерию Джан" — это "Очень люблю Валерию, Джан"! Ты — самая умная и любимая! 🌹';
+            feedbackDiv.style.background = "#c8e6d9";
+            createRandomFireworks();
+            document.getElementById('secretMessageBox').style.display = 'block';
+        } else {
+            feedbackDiv.innerHTML = '❌ Не угадала, любимая. Попробуй ещё! Подсказка: это фраза на армянском, означает сильную любовь. Ш.С.В.Д = Шат Сирумем ... (имя) Джан ❤️';
+            feedbackDiv.style.background = "#ffe0cc";
+        }
+    });
+
+    // ========== СЕКРЕТНОЕ СЕРДЦЕ ==========
+    const secretBtn = document.getElementById('secretHeartBtn');
+    const secretMsgDiv = document.getElementById('secretMessageBox');
+    secretBtn.addEventListener('click', () => {
+        const isHidden = (secretMsgDiv.style.display === 'none' || secretMsgDiv.style.display === '');
+        secretMsgDiv.style.display = isHidden ? 'block' : 'none';
+    });
+    secretMsgDiv.style.display = 'none';
+
+    // ========== ПОЛНОЦЕННЫЙ АУДИОПЛЕЕР ==========
+    const audio = document.getElementById('bgAudio');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressFilled = document.getElementById('progressFilled');
+    const currentTimeSpan = document.getElementById('currentTime');
+    const durationSpan = document.getElementById('durationTime');
+    const volumeSlider = document.getElementById('volumeSlider');
+
+    function formatTime(seconds) {
+        if (isNaN(seconds)) return "0:00";
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    audio.addEventListener('loadedmetadata', () => {
+        durationSpan.innerText = formatTime(audio.duration);
+    });
+    audio.addEventListener('timeupdate', () => {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progressFilled.style.width = percent + '%';
+        currentTimeSpan.innerText = formatTime(audio.currentTime);
+    });
+    progressBar.addEventListener('click', (e) => {
+        const rect = progressBar.getBoundingClientRect();
+        const percent = (e.clientX - rect.left) / rect.width;
+        audio.currentTime = percent * audio.duration;
+    });
+    playPauseBtn.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play().catch(e => console.log("автовоспроизведение заблокировано"));
+            playPauseBtn.innerText = '⏸️';
+        } else {
+            audio.pause();
+            playPauseBtn.innerText = '▶️';
+        }
+    });
+    audio.addEventListener('play', () => playPauseBtn.innerText = '⏸️');
+    audio.addEventListener('pause', () => playPauseBtn.innerText = '▶️');
+    volumeSlider.addEventListener('input', (e) => {
+        audio.volume = e.target.value;
+    });
+    audio.volume = 0.7;
+
+    // ========== КЛИК-СЕРДЕЧКИ ==========
+    document.body.addEventListener('click', (e) => {
+        if (e.target === enterBtn || e.target.closest('.enter-btn')) return;
+        createFirework(e.clientX, e.clientY);
+    });
+</script>
+</body>
+</html>
